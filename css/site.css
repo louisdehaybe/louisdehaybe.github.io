@@ -1055,6 +1055,12 @@ figure video {
   background: #FFFFFF;
 }
 
+/* for photos with their background removed: no boxed card, let the page show through */
+figure img.fig-transparent {
+  border: none;
+  background: transparent;
+}
+
 figcaption {
   font-size: 14px;
   line-height: 20px;

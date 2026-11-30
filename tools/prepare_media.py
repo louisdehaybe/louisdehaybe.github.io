@@ -63,7 +63,6 @@ PHOTOS = {
     "Research/scene_8_PBS_35_trial_2_part1.png": ("servoing-trajectories", 1600),
     "Research/SE3drawing.png": ("se3-setup", 1400),
     "Projects/water cleaning vessel/water_cleaning_vessel_crop.jpg": ("vessel-boat", 1600),
-    "Projects/Ping pong robot/ping_pong_robot_crop.jpg": ("pingpong-thrower", 1200),
     "Research/shape_servoing_mujoco_simu2.png": ("servoing-shell-mujoco", 1600),
     "Projects/roller/2021-12-01_shooting-fsa_robotique_robotics_robot_pellois_charlier_b52_0729_s.seyen00049.jpg": ("roller-1", 1600),
     "Projects/roller/2021-12-01_shooting-fsa_robotique_robotics_robot_pellois_charlier_b52_0729_s.seyen00050.jpg": ("roller-2", 1600),
@@ -77,6 +76,11 @@ PHOTOS = {
     "Projects/roller/vlcsnap-2023-06-01-12h55m03s668.png": ("roller-10", 1600),
     "Projects/roller/vlcsnap-2023-06-14-00h16m09s302.png": ("roller-11", 1600),
     "Projects/roller/water_cleaning_vessel.jfif": ("roller-12", 1600),
+}
+
+# photos with a transparent background: kept as PNG (alpha preserved)
+PHOTOS_TRANSPARENT = {
+    "Projects/Ping pong robot/ping_pong_robot_nobg.png": ("pingpong-thrower", 1200),
 }
 
 # diagrams and plots: kept sharp as WebP
@@ -168,6 +172,18 @@ def photos():
         print("photo ", name, im.size, os.path.getsize(d) // 1024, "KB")
 
 
+def photos_transparent():
+    for rel, (name, width) in PHOTOS_TRANSPARENT.items():
+        s, d = src(rel), os.path.join(IMG_OUT, name + ".png")
+        if not stale(s, d):
+            continue
+        im = load(s)
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        im.save(d, optimize=True)
+        print("photo ", name, im.size, os.path.getsize(d) // 1024, "KB")
+
+
 def figures():
     for rel, name in FIGURES.items():
         s, d = src(rel), os.path.join(IMG_OUT, name + ".webp")
@@ -202,10 +218,11 @@ def videos():
 if __name__ == "__main__":
     os.makedirs(IMG_OUT, exist_ok=True)
     os.makedirs(VID_OUT, exist_ok=True)
-    missing = [r for r in list(PHOTOS) + list(FIGURES) + list(VIDEOS) if not os.path.exists(src(r))]
+    missing = [r for r in list(PHOTOS) + list(PHOTOS_TRANSPARENT) + list(FIGURES) + list(VIDEOS) if not os.path.exists(src(r))]
     if missing:
         sys.exit("Missing source files:\n  " + "\n  ".join(missing))
     photos()
+    photos_transparent()
     figures()
     videos()
     print("done")
