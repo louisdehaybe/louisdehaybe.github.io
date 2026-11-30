@@ -63,6 +63,7 @@ PHOTOS = {
     "Research/scene_8_PBS_35_trial_2_part1.png": ("servoing-trajectories", 1600),
     "Research/SE3drawing.png": ("se3-setup", 1400),
     "Projects/water cleaning vessel/water_cleaning_vessel_crop.jpg": ("vessel-boat", 1600),
+    "Projects/Ping pong robot/ping_pong_robot_crop.jpg": ("pingpong-thrower", 1200),
     "Research/shape_servoing_mujoco_simu2.png": ("servoing-shell-mujoco", 1600),
     "Projects/roller/2021-12-01_shooting-fsa_robotique_robotics_robot_pellois_charlier_b52_0729_s.seyen00049.jpg": ("roller-1", 1600),
     "Projects/roller/2021-12-01_shooting-fsa_robotique_robotics_robot_pellois_charlier_b52_0729_s.seyen00050.jpg": ("roller-2", 1600),
