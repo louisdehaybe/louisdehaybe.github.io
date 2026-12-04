@@ -1485,7 +1485,9 @@ a.card:hover .card-more i {
 }
 
 @media (max-width: 720px) {
-  .pub {
+
+  .pub,
+  .pub:has(>.pub-link) {
     grid-template-columns: 1fr;
     gap: var(--s-100);
   }
